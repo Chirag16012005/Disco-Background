@@ -58,16 +58,21 @@
    
     let changing;
     b1.addEventListener('click',()=>{
+        if(!changing)
+    {
         changing= setInterval(() => {
         changecolor();
         document.body.style.backgroundColor=changecolor();
     }, 1000);
+
+    }
     // console.log('hi');
     });
 
     b2.addEventListener('click',()=>{
         clearInterval(changing);
         // console.log('hi');
+        changing=null;
     });
 </script>
 </html>
