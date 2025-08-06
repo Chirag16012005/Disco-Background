@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Background Color</title>
+    <style>
+        body{
+            background-color: rgb(22, 20, 20);
+            transition-duration: 0.1ms;
+        }
+        h1{
+            display: block;
+            color: rgb(237, 227, 227);
+        }
+        #changeColor {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            display: flex;
+            width: 500px;
+            height: 100px;
+            justify-content: center;
+            align-items: center;
+        }
+        #stopchange {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 500px;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>You can change the background color of this page by clicking the button below.</h1>
+    <button id="changeColor">Change Background Color</button>
+    <button id="stopchange">Stop changing It is Hurting my eyes</button>
+</body>
+<script>
+    const b1=document.querySelector('#changeColor');
+    const b2=document.querySelector('#stopchange');
+
+    function changecolor(){
+        const hexcode="0123456789abcdef";
+        let color="#";
+
+        for(let i=0;i<6;i++){
+            color+=hexcode[Math.floor(Math.random()*16)];
+        }
+        return color;
+    }
+   
+    let changing;
+    b1.addEventListener('click',()=>{
+        changing= setInterval(() => {
+        changecolor();
+        document.body.style.backgroundColor=changecolor();
+    }, 1000);
+    // console.log('hi');
+    });
+
+    b2.addEventListener('click',()=>{
+        clearInterval(changing);
+        // console.log('hi');
+    });
+</script>
+</html>
